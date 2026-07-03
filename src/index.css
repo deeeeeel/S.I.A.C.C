@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-mono-data: 'JetBrains Mono', monospace;
+
+  --color-bg-base: #040806;
+  --color-panel: #0d1a13;
+  --color-panel-hover: #0a1310;
+  --color-border: #1a3325;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #b5952f;
+  --color-gold-glow: rgba(212, 175, 55, 0.2);
+  --color-text-main: #e2e8f0;
+  --color-text-muted: #839b8e;
+  --color-alert: #ef4444;
+  --color-success: #10b981;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-base);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .radar-container {
+    background-image: radial-gradient(var(--color-border) 1px, transparent 1px), radial-gradient(var(--color-border) 1px, transparent 1px);
+    background-size: 40px 40px; 
+    background-position: 0 0, 20px 20px;
+  }
+  
+  .font-mono-data {
+    font-family: var(--font-mono-data);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg-base); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+}
+
+@layer components {
+  .tactical-panel {
+    @apply bg-[var(--color-panel)] border border-[var(--color-border)] relative flex flex-col overflow-hidden;
+  }
+  
+  .tactical-panel::before, .tactical-panel::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--color-gold);
+    opacity: 0.5;
+  }
+  .tactical-panel::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+  .tactical-panel::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+  .panel-header {
+    @apply border-b border-[var(--color-border)] px-4 py-2 flex justify-between items-center;
+    background: linear-gradient(90deg, rgba(13,26,19,1) 0%, rgba(26,51,37,0.5) 100%);
+  }
+
+  .panel-title {
+    @apply font-mono-data text-xs uppercase text-[var(--color-gold)] font-bold tracking-[0.1em];
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 p-4 text-[var(--color-text-muted)] font-mono-data text-xs cursor-pointer transition-all duration-200 border-l-[3px] border-transparent;
+  }
+  
+  .nav-item:hover {
+    @apply bg-[var(--color-panel)] text-white;
+  }
+
+  .nav-item.active {
+    @apply bg-[var(--color-gold-glow)] border-l-[var(--color-gold)] text-[var(--color-gold)] font-bold;
+  }
+}
