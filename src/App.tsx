@@ -11,7 +11,7 @@ const Navbar = () => {
       {/* Logo Area */}
       <div className="flex items-center gap-3 py-3">
         <div className="w-8 h-8 shrink-0 bg-[#D4AF37] rounded-sm flex items-center justify-center text-[#070e0a]">
-          <Scale size={20} weight="fill" />
+          <Scale size={20} />
         </div>
         <div>
           <h1 className="text-base font-bold tracking-wider text-white leading-tight">S.I.A.C.C</h1>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Terminal, HardDrive, Fingerprint, Search, Key, Database, ScanLine, Cloud, Server, GlobeLock } from 'lucide-react';
 
 export const ForensicsOps = () => {

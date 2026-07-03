@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Map, Mic, Lock, ShieldCheck, Waves, Unlock, MapPin } from 'lucide-react';
 
 export const TacticalOps = () => {

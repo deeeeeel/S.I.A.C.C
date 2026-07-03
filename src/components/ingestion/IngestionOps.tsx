@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Upload, Cpu, FileText, ListTree, Plus, Network, Check, Trash } from 'lucide-react';
 import * as d3 from 'd3';
 
@@ -138,16 +138,16 @@ export const IngestionOps = () => {
         .attr('stroke', '#10b981')
         .attr('stroke-width', 2)
         .call(d3.drag<SVGCircleElement, any>()
-          .on('start', (event, d) => {
+          .on('start', (event: any, d: any) => {
             if (!event.active) simulation.alphaTarget(0.3).restart();
             d.fx = d.x;
             d.fy = d.y;
           })
-          .on('drag', (event, d) => {
+          .on('drag', (event: any, d: any) => {
             d.fx = event.x;
             d.fy = event.y;
           })
-          .on('end', (event, d) => {
+          .on('end', (event: any, d: any) => {
             if (!event.active) simulation.alphaTarget(0);
             d.fx = null;
             d.fy = null;

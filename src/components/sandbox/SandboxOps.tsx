@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Network, Database, Fingerprint, Crosshair, Cpu, Building2, Wallet, Users, AlertTriangle, Image as ImageIcon, FileText, Mic } from 'lucide-react';
+import { Network, Database, Crosshair, Cpu, Building2, Wallet, Users, AlertTriangle, Image as ImageIcon, FileText, Mic } from 'lucide-react';
 
 interface NodeInfo {
   id: string;
